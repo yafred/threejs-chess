@@ -28,7 +28,7 @@ class App {
 
     const loader = new GLTFLoader();
     const gltf = await loader.loadAsync(
-      new URL('../scenes/01/scene.glb', import.meta.url).href,
+      new URL('../scenes/01/scene_01.glb', import.meta.url).href,
     );
     this.#scene_.add(gltf.scene);
 

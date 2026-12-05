@@ -4,7 +4,6 @@
   "description": "",
   "keywords": [],
   "type": "module",
-  "main": "index.js",
   "scripts": {
     "dev": "vite",
     "format": "oxfmt"

@@ -27,7 +27,9 @@ class App {
     this.#scene_.add(createLights());
 
     const loader = new GLTFLoader();
-    const gltf = await loader.loadAsync('scenes/01/scene.glb');
+    const gltf = await loader.loadAsync(
+      new URL('../scenes/01/scene.glb', import.meta.url).href,
+    );
     this.#scene_.add(gltf.scene);
 
     window.addEventListener('resize', () => {

@@ -11,5 +11,5 @@ export default defineConfig({
   server: {
     port: 5200,
   },
-  base: '/',
+  base: '/threejs-chess/',
 });

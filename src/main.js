@@ -26,8 +26,11 @@ class App {
 
     this.#scene_.add(createLights());
 
-    // Take scene ID from the URL or default to '01' (e.g. /01, /02, etc...)
-    const sceneId = window.location.pathname.match(/\/(\d{2})\/?$/)?.[1] ?? '01';
+    // Resolve scene ID from URL parameter (e.g. ?scene=01)  or from the pathname (e.g. /01) or default to '01'
+    const sceneId =
+      new URLSearchParams(window.location.search).get('scene') ??
+      window.location.pathname.match(/\/(\d{2})\/?$/)?.[1] ??
+      '01';
     const sceneUrls = import.meta.glob('../scenes/*/scene_*.glb', {
       eager: true,
       query: '?url',
@@ -35,7 +38,9 @@ class App {
     });
     const sceneUrl = sceneUrls[`../scenes/${sceneId}/scene_${sceneId}.glb`];
     if (!sceneUrl) {
-      window.alert(`Scene "${sceneId}" was not found`);
+      const message = `Scene "${sceneId}" was not found`;
+      window.alert(message);
+      throw new Error(message);
     }
 
     const loader = new GLTFLoader();

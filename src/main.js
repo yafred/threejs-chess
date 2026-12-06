@@ -1,8 +1,8 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
-import { createControls } from './createControls.js';
 import { createCamera } from './createCamera.js';
+import { createControls } from './createControls.js';
 import { createLights } from './createLights.js';
 import { createRenderer } from './createRenderer.js';
 
@@ -26,10 +26,20 @@ class App {
 
     this.#scene_.add(createLights());
 
+    // Take scene ID from the URL or default to '01' (e.g. /01, /02, etc...)
+    const sceneId = window.location.pathname.match(/\/(\d{2})\/?$/)?.[1] ?? '01';
+    const sceneUrls = import.meta.glob('../scenes/*/scene_*.glb', {
+      eager: true,
+      query: '?url',
+      import: 'default',
+    });
+    const sceneUrl = sceneUrls[`../scenes/${sceneId}/scene_${sceneId}.glb`];
+    if (!sceneUrl) {
+      window.alert(`Scene "${sceneId}" was not found`);
+    }
+
     const loader = new GLTFLoader();
-    const gltf = await loader.loadAsync(
-      new URL('../scenes/01/scene_01.glb', import.meta.url).href,
-    );
+    const gltf = await loader.loadAsync(sceneUrl);
     this.#scene_.add(gltf.scene);
 
     window.addEventListener('resize', () => {

@@ -3,6 +3,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
 import { createCamera } from './createCamera.js';
 import { createControls } from './createControls.js';
+import { createStats } from './createStats.js';
 import { createLights } from './createLights.js';
 import { createRenderer } from './createRenderer.js';
 
@@ -11,6 +12,7 @@ class App {
   #camera_ = null;
   #scene_ = null;
   #controls_ = null;
+  #stats_ = null;
 
   constructor() {}
 
@@ -21,6 +23,7 @@ class App {
     this.#camera_ = createCamera();
 
     this.#controls_ = createControls(this.#camera_, this.#renderer_);
+    this.#stats_ = createStats();
 
     this.#scene_ = new THREE.Scene();
 
@@ -57,6 +60,7 @@ class App {
   run() {
     const render = () => {
       this.#controls_.update();
+      this.#stats_.update();
       this.#renderer_.render(this.#scene_, this.#camera_);
       requestAnimationFrame(render);
     };

@@ -3,13 +3,15 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
 import { createCamera } from './createCamera.js';
 import { createControls } from './createControls.js';
-import { createStats } from './createStats.js';
 import { createLights } from './createLights.js';
+import { createObserver } from './createObserver.js';
 import { createRenderer } from './createRenderer.js';
+import { createStats } from './createStats.js';
 
 class App {
   #renderer_ = null;
   #camera_ = null;
+  #observer_ = null;
   #scene_ = null;
   #controls_ = null;
   #stats_ = null;
@@ -27,7 +29,15 @@ class App {
 
     this.#scene_ = new THREE.Scene();
 
-    this.#scene_.add(createLights());
+    const lights = createLights();
+    this.#scene_.add(lights);
+    this.#observer_ = createObserver({
+      camera: this.#camera_,
+      controls: this.#controls_,
+      renderer: this.#renderer_,
+      scene: this.#scene_,
+      lights,
+    });
 
     // Resolve scene ID from URL parameter (e.g. ?scene=01)  or from the pathname (e.g. /01) or default to '01'
     const sceneId =
@@ -53,15 +63,16 @@ class App {
     window.addEventListener('resize', () => {
       this.#camera_.aspect = window.innerWidth / window.innerHeight;
       this.#camera_.updateProjectionMatrix();
+      this.#observer_.resize();
       this.#renderer_.setSize(window.innerWidth, window.innerHeight);
     });
   }
 
   run() {
     const render = () => {
-      this.#controls_.update();
+      this.#observer_.update();
       this.#stats_.update();
-      this.#renderer_.render(this.#scene_, this.#camera_);
+      this.#renderer_.render(this.#scene_, this.#observer_.activeCamera);
       requestAnimationFrame(render);
     };
     render();

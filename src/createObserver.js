@@ -3,6 +3,41 @@ import * as THREE from 'three';
 import { createCamera } from './createCamera.js';
 import { createControls } from './createControls.js';
 
+function createCoordinateHelpers() {
+  const helpers = new THREE.Group();
+  helpers.add(new THREE.GridHelper(30, 30, '#777777', '#444444'));
+
+  const axes = [
+    { name: 'X', direction: new THREE.Vector3(1, 0, 0), color: '#ff5555' },
+    { name: 'Y', direction: new THREE.Vector3(0, 1, 0), color: '#55dd55' },
+    { name: 'Z', direction: new THREE.Vector3(0, 0, 1), color: '#5588ff' },
+  ];
+  for (const { name, direction, color } of axes) {
+    for (const sign of [1, -1]) {
+      const axisDirection = direction.clone().multiplyScalar(sign);
+      helpers.add(new THREE.ArrowHelper(axisDirection, new THREE.Vector3(), 6, color, 0.6, 0.3));
+
+      const canvas = document.createElement('canvas');
+      canvas.width = 128;
+      canvas.height = 64;
+      const context = canvas.getContext('2d');
+      if (!context) throw new Error('Unable to create axis labels');
+      context.font = 'bold 44px sans-serif';
+      context.textAlign = 'center';
+      context.textBaseline = 'middle';
+      context.fillStyle = color;
+      context.fillText(`${sign > 0 ? '+' : '-'}${name}`, 64, 32);
+      const texture = new THREE.CanvasTexture(canvas);
+      texture.colorSpace = THREE.SRGBColorSpace;
+      const label = new THREE.Sprite(new THREE.SpriteMaterial({ map: texture }));
+      label.position.copy(axisDirection).multiplyScalar(6.8);
+      label.scale.set(2, 1, 1);
+      helpers.add(label);
+    }
+  }
+  return helpers;
+}
+
 export function createObserver({ camera, controls, renderer, scene, lights }) {
   const observerCamera = createCamera();
   observerCamera.position.set(28, 24, 28);
@@ -45,17 +80,28 @@ export function createObserver({ camera, controls, renderer, scene, lights }) {
   scene.add(camera);
 
   const cameraHelper = new THREE.CameraHelper(camera);
+  const farPlaneVertices = new Set(
+    ['f1', 'f2', 'f3', 'f4', 'cf1', 'cf2', 'cf3', 'cf4'].flatMap(point => cameraHelper.pointMap[point]),
+  );
+  const helperIndices = [];
+  const positionCount = cameraHelper.geometry.getAttribute('position').count;
+  for (let i = 0; i < positionCount; i += 2) {
+    if (!farPlaneVertices.has(i) || !farPlaneVertices.has(i + 1)) {
+      helperIndices.push(i, i + 1);
+    }
+  }
+  cameraHelper.geometry.setIndex(helperIndices);
   cameraHelper.visible = false;
   const lightHelpers = new THREE.Group();
   lights.traverse(light => {
-    if (light.isHemisphereLight) {
-      lightHelpers.add(new THREE.HemisphereLightHelper(light, 1));
-    } else if (light.isDirectionalLight) {
+    if (light.isDirectionalLight) {
       lightHelpers.add(new THREE.DirectionalLightHelper(light, 1));
     }
   });
   lightHelpers.visible = false;
-  scene.add(cameraHelper, lightHelpers);
+  const coordinateHelpers = createCoordinateHelpers();
+  coordinateHelpers.visible = false;
+  scene.add(cameraHelper, lightHelpers, coordinateHelpers);
 
   let inspecting = false;
   const cameraToggle = document.getElementById('camera-toggle');
@@ -71,6 +117,7 @@ export function createObserver({ camera, controls, renderer, scene, lights }) {
     observerControls.enabled = inspecting;
     cameraHelper.visible = inspecting;
     lightHelpers.visible = inspecting;
+    coordinateHelpers.visible = inspecting;
     cameraMarker.visible = inspecting;
     cameraToggle.textContent = inspecting ? 'Return to board' : 'Step back';
     cameraToggle.setAttribute('aria-pressed', String(inspecting));
@@ -98,6 +145,7 @@ export function createObserver({ camera, controls, renderer, scene, lights }) {
         const clearAlpha = renderer.getClearAlpha();
         cameraHelper.visible = false;
         lightHelpers.visible = false;
+        coordinateHelpers.visible = false;
         cameraMarker.visible = false;
         try {
           renderer.setClearColor(previewBackground, 1);
@@ -108,6 +156,7 @@ export function createObserver({ camera, controls, renderer, scene, lights }) {
           renderer.setClearColor(clearColor, clearAlpha);
           cameraHelper.visible = true;
           lightHelpers.visible = true;
+          coordinateHelpers.visible = true;
           cameraMarker.visible = true;
         }
       }

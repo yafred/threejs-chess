@@ -104,7 +104,12 @@ export function createObserver({ camera, controls, renderer, scene, lights }) {
   scene.add(cameraHelper, lightHelpers, coordinateHelpers);
 
   let inspecting = false;
-  const cameraToggle = document.getElementById('camera-toggle');
+  const cameraToggle = document.createElement('button');
+  cameraToggle.id = 'camera-toggle';
+  cameraToggle.type = 'button';
+  cameraToggle.setAttribute('aria-pressed', 'false');
+  cameraToggle.textContent = 'Step back';
+  document.body.appendChild(cameraToggle);
   cameraToggle.addEventListener('click', () => {
     inspecting = !inspecting;
     if (inspecting) {

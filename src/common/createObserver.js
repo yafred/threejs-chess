@@ -104,6 +104,7 @@ export function createObserver({ camera, controls, renderer, scene, lights }) {
   scene.add(cameraHelper, lightHelpers, coordinateHelpers);
 
   let inspecting = false;
+  let boardBackground = null;
   const cameraToggle = document.createElement('button');
   cameraToggle.id = 'camera-toggle';
   cameraToggle.type = 'button';
@@ -113,10 +114,14 @@ export function createObserver({ camera, controls, renderer, scene, lights }) {
   cameraToggle.addEventListener('click', () => {
     inspecting = !inspecting;
     if (inspecting) {
+      boardBackground = scene.background;
+      scene.background = scene.environment;
       const target = new THREE.Vector3().addVectors(camera.position, controls.target).multiplyScalar(0.5);
       observerCamera.position.add(target.clone().sub(observerControls.target));
       observerControls.target.copy(target);
       observerControls.update();
+    } else {
+      scene.background = boardBackground;
     }
     controls.enabled = !inspecting;
     observerControls.enabled = inspecting;
@@ -146,6 +151,7 @@ export function createObserver({ camera, controls, renderer, scene, lights }) {
       camera.updateMatrixWorld();
       cameraHelper.update();
       if (inspecting) {
+        scene.background = scene.environment;
         const clearColor = renderer.getClearColor(new THREE.Color());
         const clearAlpha = renderer.getClearAlpha();
         cameraHelper.visible = false;
@@ -153,10 +159,12 @@ export function createObserver({ camera, controls, renderer, scene, lights }) {
         coordinateHelpers.visible = false;
         cameraMarker.visible = false;
         try {
+          scene.background = boardBackground;
           renderer.setClearColor(previewBackground, 1);
           renderer.setRenderTarget(previewTarget);
           renderer.render(scene, camera);
         } finally {
+          scene.background = scene.environment;
           renderer.setRenderTarget(null);
           renderer.setClearColor(clearColor, clearAlpha);
           cameraHelper.visible = true;

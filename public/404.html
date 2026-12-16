@@ -9,7 +9,7 @@
       const match = window.location.pathname.match(/\/(\d{2})\/?$/);
       if (match) {
         const basePath = window.location.pathname.slice(0, match.index + 1);
-        window.location.replace(`${basePath}?scene=${match[1]}`);
+        window.location.replace(`${basePath}?app=${match[1]}`);
       }
     </script>
   </body>

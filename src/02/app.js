@@ -9,7 +9,7 @@ import { createObserver } from '../common/createObserver.js';
 import { createRenderer } from '../common/createRenderer.js';
 import { createStats } from '../common/createStats.js';
 import sceneUrl from './scene/scene_02.glb?url';
-import hdrUrl from '../common/assets/school_hall_1k.hdr?url'; 
+import hdrUrl from './scene/school_hall_1k.hdr?url'; 
 
 class App {
   #renderer_ = null;

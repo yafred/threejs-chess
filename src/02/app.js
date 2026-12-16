@@ -38,6 +38,8 @@ class App {
     this.#scene_.environment = hdrTexture;
     //this.#scene_.background = hdrTexture;
     this.#scene_.environmentIntensity = 0.2;
+    this.#scene_.environmentRotation.y = - Math.PI / 2;
+    this.#scene_.backgroundRotation.copy(this.#scene_.environmentRotation);
 
     const lights = createLights();
     this.#scene_.add(lights);

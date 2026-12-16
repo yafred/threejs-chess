@@ -9,6 +9,26 @@ canvas {
   display: block;
 }
 
+.app-navigation {
+  position: fixed;
+  top: 10px;
+  left: 50%;
+  z-index: 10001;
+  transform: translateX(-50%);
+}
+
+.app-navigation ul {
+  display: flex;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.app-navigation a {
+  color: white;
+}
+
 #camera-toggle {
   position: absolute;
   top: 10px;

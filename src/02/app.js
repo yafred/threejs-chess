@@ -9,7 +9,7 @@ import { createObserver } from '../common/createObserver.js';
 import { createRenderer } from '../common/createRenderer.js';
 import { createStats } from '../common/createStats.js';
 import sceneUrl from './scene/scene_02.glb?url';
-import hdrUrl from './scene/school_hall_1k.hdr?url'; 
+import hdrUrl from './scene/school_hall_1k.hdr?url';
 
 class App {
   #renderer_ = null;
@@ -38,7 +38,7 @@ class App {
     this.#scene_.environment = hdrTexture;
     //this.#scene_.background = hdrTexture;
     this.#scene_.environmentIntensity = 0.2;
-    this.#scene_.environmentRotation.y = - Math.PI / 2;
+    this.#scene_.environmentRotation.y = -Math.PI / 2;
     this.#scene_.backgroundRotation.copy(this.#scene_.environmentRotation);
 
     const lights = createLights();
@@ -53,7 +53,6 @@ class App {
 
     const loader = new GLTFLoader();
     const gltf = await loader.loadAsync(sceneUrl);
-
 
     gltf.scene.traverse(object => {
       console.log(object);

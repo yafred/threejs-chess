@@ -8,6 +8,7 @@ import { createLights } from '../common/createLights.js';
 import { createObserver } from '../common/createObserver.js';
 import { createRenderer } from '../common/createRenderer.js';
 import { createStats } from '../common/createStats.js';
+import { populateBoard } from '../common/populateBoard.js';
 import sceneUrl from './scene/scene_02.glb?url';
 import hdrUrl from './scene/school_hall_1k.hdr?url';
 
@@ -56,6 +57,7 @@ class App {
     gltf.scene.traverse(object => {
       console.log(object);
     });
+    populateBoard(gltf.scene);
     this.#scene_.add(gltf.scene);
 
     window.addEventListener('resize', () => {

@@ -93,11 +93,13 @@ export function createObserver({ camera, controls, renderer, scene, lights }) {
   cameraHelper.geometry.setIndex(helperIndices);
   cameraHelper.visible = false;
   const lightHelpers = new THREE.Group();
-  lights.traverse(light => {
-    if (light.isDirectionalLight) {
-      lightHelpers.add(new THREE.DirectionalLightHelper(light, 1));
-    }
-  });
+  if (lights) {
+    lights.traverse(light => {
+      if (light.isDirectionalLight) {
+        lightHelpers.add(new THREE.DirectionalLightHelper(light, 1));
+      }
+    });
+  }
   lightHelpers.visible = false;
   const coordinateHelpers = createCoordinateHelpers();
   coordinateHelpers.visible = false;

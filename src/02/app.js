@@ -10,7 +10,7 @@ import { createRenderer } from '../common/createRenderer.js';
 import { createStats } from '../common/createStats.js';
 import { populateBoard } from '../common/populateBoard.js';
 import sceneUrl from './scene/scene_02.glb?url';
-import hdrUrl from './scene/school_hall_1k.hdr?url';
+import hdrUrl from './scene/squash_court_1k.hdr?url';
 
 class App {
   #renderer_ = null;
@@ -37,8 +37,7 @@ class App {
     const hdrTexture = await hdrLoader.loadAsync(hdrUrl);
     hdrTexture.mapping = THREE.EquirectangularReflectionMapping;
     this.#scene_.environment = hdrTexture;
-    this.#scene_.environmentIntensity = 0.2;
-    this.#scene_.environmentRotation.y = -Math.PI / 2;
+    this.#scene_.environmentIntensity = .3;
     this.#scene_.backgroundRotation.copy(this.#scene_.environmentRotation);
 
     const lights = createLights();

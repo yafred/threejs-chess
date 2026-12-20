@@ -10,7 +10,7 @@ import { createRenderer } from '../common/createRenderer.js';
 import { createStats } from '../common/createStats.js';
 import { populateBoard } from '../common/populateBoard.js';
 import sceneUrl from './scene/scene_02.glb?url';
-import hdrUrl from './scene/squash_court_1k.hdr?url';
+import hdrUrl from './scene/school_hall_1k.hdr?url';
 
 class App {
   #renderer_ = null;

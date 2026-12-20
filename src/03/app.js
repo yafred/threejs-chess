@@ -38,7 +38,7 @@ class App {
     hdrTexture.mapping = THREE.EquirectangularReflectionMapping;
     this.#scene_.environment = hdrTexture;
     this.#scene_.environmentIntensity = 0.2;
-    //this.#scene_.environmentRotation.y = -Math.PI / 2;
+    this.#scene_.environmentRotation.y = 11 /10 *Math.PI - Math.PI / 2;
     this.#scene_.backgroundRotation.copy(this.#scene_.environmentRotation);
 
     const lights = createLights();

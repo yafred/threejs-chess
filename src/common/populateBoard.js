@@ -19,6 +19,14 @@ export function populateBoard(scene) {
     }
   });
 
+  // if material templates are missing, create default materials
+  if (!materialTemplates.has('white piece')) {
+    materialTemplates.set('white piece', new THREE.MeshStandardMaterial({ color: 0xffffff }));
+  }
+  if (!materialTemplates.has('black piece')) {
+    materialTemplates.set('black piece', new THREE.MeshStandardMaterial({ color: 0x000000 }));
+  } 
+
   // Test we have every piece and material template
   let hasEveryThing = true;
   for (const name of pieceNames) {

@@ -9,6 +9,9 @@ export function populateBoard(scene) {
   let hasBoard = false;
 
   scene.traverse(object => {
+    if (object.name === 'Board') {
+      hasBoard = true;
+    }
     if (object.isMesh) {
       if (pieceNames.has(object.name)) {
         pieceTemplates.set(object.name, object);
@@ -16,9 +19,6 @@ export function populateBoard(scene) {
       }
       if (materialNames.has(object.material.name)) {
         materialTemplates.set(object.material.name, object.material);
-      }
-      if (object.name === 'Board') {
-        hasBoard = true;
       }
     }
   });
@@ -31,9 +31,7 @@ export function populateBoard(scene) {
 
     for (let row = 0; row < 8; row++) {
       for (let column = 0; column < 8; column++) {
-        const squareMaterial = (row + column) % 2 === 0
-          ? whiteSquareMaterial
-          : blackSquareMaterial;
+        const squareMaterial = (row + column) % 2 === 0 ? whiteSquareMaterial : blackSquareMaterial;
         const square = new THREE.Mesh(squareGeometry, squareMaterial);
         square.name = (row + column) % 2 === 0 ? 'white square' : 'black square';
         square.position.set(column - 3.5, 0, row - 3.5);
@@ -49,7 +47,7 @@ export function populateBoard(scene) {
   }
   if (!materialTemplates.has('black piece')) {
     materialTemplates.set('black piece', new THREE.MeshStandardMaterial({ color: 0x606060 }));
-  } 
+  }
 
   // Test we have every piece and material template
   let hasEveryThing = true;

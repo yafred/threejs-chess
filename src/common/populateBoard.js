@@ -6,6 +6,7 @@ const materialNames = new Set(['white piece', 'black piece']);
 export function populateBoard(scene) {
   const pieceTemplates = new Map();
   const materialTemplates = new Map();
+  let hasBoard = false;
 
   scene.traverse(object => {
     if (object.isMesh) {
@@ -16,15 +17,38 @@ export function populateBoard(scene) {
       if (materialNames.has(object.material.name)) {
         materialTemplates.set(object.material.name, object.material);
       }
+      if (object.name === 'Board') {
+        hasBoard = true;
+      }
     }
   });
 
+  // Create board and squares if no object named 'Board' exists
+  if (!hasBoard) {
+    const squareGeometry = new THREE.PlaneGeometry(1, 1);
+    const whiteSquareMaterial = new THREE.MeshStandardMaterial({ color: 0xd0d0d0 });
+    const blackSquareMaterial = new THREE.MeshStandardMaterial({ color: 0x2b2b2b });
+
+    for (let row = 0; row < 8; row++) {
+      for (let column = 0; column < 8; column++) {
+        const squareMaterial = (row + column) % 2 === 0
+          ? whiteSquareMaterial
+          : blackSquareMaterial;
+        const square = new THREE.Mesh(squareGeometry, squareMaterial);
+        square.name = (row + column) % 2 === 0 ? 'white square' : 'black square';
+        square.position.set(column - 3.5, 0, row - 3.5);
+        square.rotation.x = -Math.PI / 2;
+        scene.add(square);
+      }
+    }
+  }
+
   // if material templates are missing, create default materials
   if (!materialTemplates.has('white piece')) {
-    materialTemplates.set('white piece', new THREE.MeshStandardMaterial({ color: 0xffffff }));
+    materialTemplates.set('white piece', new THREE.MeshStandardMaterial({ color: 0xe0e0e0 }));
   }
   if (!materialTemplates.has('black piece')) {
-    materialTemplates.set('black piece', new THREE.MeshStandardMaterial({ color: 0x000000 }));
+    materialTemplates.set('black piece', new THREE.MeshStandardMaterial({ color: 0x606060 }));
   } 
 
   // Test we have every piece and material template
